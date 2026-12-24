@@ -1,0 +1,7 @@
+android/.gradle/
+android/**/build/
+ios/*.xcodeproj/
+ios/build/
+*.jks
+*.apk
+*.ipa

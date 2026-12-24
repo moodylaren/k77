@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+def ks = System.getenv('K77_KEYSTORE')
+android {
+    namespace 'com.moodylaren.k77'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.moodylaren.k77'
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+    signingConfigs {
+        if (ks) release {
+            storeFile file(ks)
+            storePassword System.getenv('K77_KEY_PASSWORD')
+            keyAlias 'k77'
+            keyPassword System.getenv('K77_KEY_PASSWORD')
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig ks ? signingConfigs.release : signingConfigs.debug } }
+    // The game itself lives in /www and is packed as assets.
+    sourceSets { main { assets.srcDirs = ["$rootDir/../www"] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
