@@ -18,7 +18,7 @@ jobs:
         run: if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > "$RUNNER_TEMP/k77.jks"; echo "K77_KEYSTORE=$RUNNER_TEMP/k77.jks" >> "$GITHUB_ENV"; fi
       - run: gradle assembleRelease --no-daemon
         working-directory: android
-        env: { K77_KEY_PASSWORD: "${{ secrets.K77_KEY_PASSWORD }}" }
+        env: { K77_KEY_PASSWORD: k77android } # protects nothing by itself: the key file is the secret
       - run: mv android/app/build/outputs/apk/release/app-release.apk KM77.apk
       - uses: actions/upload-artifact@v4
         with: { name: android, path: KM77.apk }

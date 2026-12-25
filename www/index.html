@@ -839,7 +839,9 @@ function glow(col,k,size,x,y,z,par,fog){GLOW=GLOW||glowTex();const s=new THREE.S
 const GFX={q:3,rt:null,ex:1.75,t:0,fps:60,slow:0};
 const QV='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const qScene=new THREE.Scene(),qCam=new THREE.Camera(),qMesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2));qMesh.frustumCulled=false;qScene.add(qMesh);
-const SM=(u,f,o)=>new THREE.ShaderMaterial(Object.assign({uniforms:u,vertexShader:QV,fragmentShader:'varying vec2 v;'+f,depthTest:false,depthWrite:false},o||{}));
+/* phones read textures at low precision unless told otherwise: striped AO and shadows */
+THREE.ShaderChunk.common='precision highp sampler2D;\n'+THREE.ShaderChunk.common;
+const SM=(u,f,o)=>new THREE.ShaderMaterial(Object.assign({uniforms:u,vertexShader:QV,fragmentShader:'precision highp sampler2D;varying vec2 v;'+f,depthTest:false,depthWrite:false},o||{}));
 const U=v=>({value:v});
 const mAO=SM({d:U(null),ip:U(new THREE.Matrix4()),px:U(new THREE.Vector2()),pr:U(1),n:U(.05),f:U(500)},`uniform sampler2D d;uniform mat4 ip;uniform vec2 px;uniform float pr;
  vec3 P(vec2 u){u=(floor(u/px)+.5)*px;float z=texture2D(d,u).x;vec4 p=ip*vec4(vec3(u,z)*2.-1.,1.);return p.xyz/p.w;}
