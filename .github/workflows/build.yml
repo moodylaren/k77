@@ -1,6 +1,6 @@
 name: Build Android and iPhone
 on:
-  push: { branches: [main] }
+  push: { branches: [main], paths: ["www/**", "android/**", "ios/**"] }
   workflow_dispatch:
 concurrency: { group: build, cancel-in-progress: true }
 permissions: { contents: read }
